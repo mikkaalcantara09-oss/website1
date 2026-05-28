@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Our Love Story</title>
+
+  <!-- GOOGLE FONT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Poppins', sans-serif;
+      background: linear-gradient(135deg,#0f172a,#4c1d95,#0f766e);
+      color:white;
+      overflow-x:hidden;
+    }
+
+    a{
+      text-decoration:none;
+      color:white;
+    }
+
+    /* ================= NAVBAR ================= */
+
+    nav{
+      width:100%;
+      padding:18px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:fixed;
+      top:0;
+      z-index:999;
+      backdrop-filter: blur(10px);
+      background:rgba(0,0,0,0.2);
+    }
+
+    nav h1{
+      font-family:'Great Vibes', cursive;
+      font-size:2rem;
+      color:#c4b5fd;
+    }
+
+    nav ul{
+      display:flex;
+      gap:25px;
+      list-style:none;
+    }
+
+    nav ul li a{
+      transition:0.3s;
+    }
+
+    nav ul li a:hover{
+      color:#5eead4;
+    }
+
+    /* ================= HERO ================= */
+
+    .hero{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:0 10%;
+      background:
+      linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),
+      url("YOUR-HERO-IMAGE.jpg");
+      background-size:cover;
+      background-position:center;
+    }
+
+    .hero-content h2{
+      font-size:4rem;
+      font-family:'Great Vibes', cursive;
+      color:#ddd6fe;
+      margin-bottom:20px;
+    }
+
+    .hero-content p{
+      font-size:1.2rem;
+      max-width:700px;
+      margin:auto;
+      line-height:1.8;
+    }
+
+    .btn{
+      display:inline-block;
+      margin-top:30px;
+      padding:14px 30px;
+      border-radius:50px;
+      background:linear-gradient(to right,#14b8a6,#8b5cf6);
+      transition:0.3s;
+      font-weight:bold;
+    }
+
+    .btn:hover{
+      transform:scale(1.05);
+      box-shadow:0 0 20px rgba(255,255,255,0.3);
+    }
+
+    /* ================= SECTION ================= */
+
+    section{
+      padding:100px 10%;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .section-title h2{
+      font-size:3rem;
+      font-family:'Great Vibes', cursive;
+      color:#c4b5fd;
+    }
+
+    .section-title p{
+      margin-top:10px;
+      opacity:0.8;
+    }
+
+    /* ================= ABOUT ================= */
+
+    .about{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:40px;
+      align-items:center;
+    }
+
+    .about img{
+      width:100%;
+      border-radius:25px;
+      box-shadow:0 0 30px rgba(0,0,0,0.3);
+    }
+
+    .about-text{
+      line-height:1.9;
+      font-size:1rem;
+    }
+
+    /* ================= GALLERY ================= */
+
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:20px;
+    }
+
+    .gallery img{
+      width:100%;
+      height:300px;
+      object-fit:cover;
+      border-radius:20px;
+      transition:0.4s;
+    }
+
+    .gallery img:hover{
+      transform:scale(1.03);
+    }
+
+    /* ================= TIMELINE ================= */
+
+    .timeline{
+      position:relative;
+      max-width:900px;
+      margin:auto;
+    }
+
+    .timeline::after{
+      content:'';
+      position:absolute;
+      width:4px;
+      background:#5eead4;
+      top:0;
+      bottom:0;
+      left:50%;
+      margin-left:-2px;
+    }
+
+    .container{
+      padding:20px 40px;
+      position:relative;
+      width:50%;
+    }
+
+    .container.left{
+      left:0;
+    }
+
+    .container.right{
+      left:50%;
+    }
+
+    .content{
+      background:rgba(255,255,255,0.08);
+      padding:20px;
+      border-radius:20px;
+      backdrop-filter: blur(10px);
+    }
+
+    /* ================= SONGS ================= */
+
+    .songs{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:25px;
+    }
+
+    .song-card{
+      background:rgba(255,255,255,0.08);
+      padding:25px;
+      border-radius:20px;
+      text-align:center;
+      transition:0.3s;
+    }
+
+    .song-card:hover{
+      transform:translateY(-5px);
+    }
+
+    iframe{
+      width:100%;
+      border:none;
+      border-radius:15px;
+      margin-top:15px;
+    }
+
+    /* ================= LOVE LETTER ================= */
+
+    .letter{
+      background:rgba(255,255,255,0.08);
+      border-radius:25px;
+      padding:40px;
+      line-height:2;
+      text-align:center;
+      font-size:1.1rem;
+    }
+
+    /* ================= VIDEOS ================= */
+
+    .videos{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:25px;
+    }
+
+    video{
+      width:100%;
+      border-radius:20px;
+    }
+
+    /* ================= INTERACTIVE ================= */
+
+    .counter{
+      text-align:center;
+      background:rgba(255,255,255,0.08);
+      padding:40px;
+      border-radius:25px;
+    }
+
+    .counter h3{
+      font-size:2rem;
+      margin-bottom:15px;
+    }
+
+    .days{
+      font-size:4rem;
+      color:#5eead4;
+      font-weight:bold;
+    }
+
+    /* ================= FOOTER ================= */
+
+    footer{
+      text-align:center;
+      padding:40px;
+      background:rgba(0,0,0,0.2);
+    }
+
+    /* ================= RESPONSIVE ================= */
+
+    @media(max-width:900px){
+
+      .about{
+        grid-template-columns:1fr;
+      }
+
+      .timeline::after{
+        left:31px;
+      }
+
+      .container{
+        width:100%;
+        padding-left:70px;
+        padding-right:25px;
+      }
+
+      .container.right{
+        left:0%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+
+  <nav>
+    <h1>Us ♡</h1>
+
+    <ul>
+      <li><a href="#about">About Him</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#timeline">Timeline</a></li>
+      <li><a href="#songs">Songs</a></li>
+      <li><a href="#videos">Videos</a></li>
+    </ul>
+  </nav>
+
+  <!-- ================= HERO ================= -->
+
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <!-- EDIT HERE -->
+      <h2>To My Favorite Person</h2>
+
+      <!-- EDIT HERE -->
+      <p>
+       Happy first anniversary, Lawrence. Before anything else, I want to thank you for being such a good boyfriend throughout our relationship. Thank you for always taking care of me, for staying by my side during both the easy and difficult days, and for constantly reminding me that I am loved. I truly appreciate every effort, sacrifice, and little thing you do for us, even the ones that often go unnoticed. Having you in my life is one of the greatest blessings I could ever ask for, and I am beyond grateful that I get to experience love with you.
+      </p>
+
+      <a href="#about" class="btn">Explore Our Story</a>
+
+    </div>
+
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+
+  <section id="about">
+
+    <div class="section-title">
+      <h2>About Him</h2>
+
+      <!-- EDIT HERE -->
+      <p>The person who makes my world brighter.</p>
+    </div>
+
+    <div class="about">
+
+      <!-- PUT YOUR PICTURE HERE -->
+      <img src="YOUR-BOYFRIEND-PICTURE.jpg" alt="Boyfriend">
+
+      <div class="about-text">
+
+        <!-- EDIT EVERYTHING HERE -->
+        <p>
+          Lawrence is the type of person who is full of energy and excitement, someone you can never easily get bored with. He always has so many ideas in mind, and even though some of them may sound silly or random at first, they somehow end up being funny and unforgettable. He has this natural ability to make people laugh and bring life into every moment. Being with him never feels dull because he always knows how to make things enjoyable and entertaining.
+        </p>
+
+        <br>
+
+        <p>    
+He is also the kind of person who loves joking around and making others smile. At the same time, he is surprisingly good at almost everything he does, which makes him even more admirable. Whether it is something serious or just a simple task, he always gives his best effort. One thing about Lawrence is that he loves coffee so much — it is almost impossible to separate him from it. A good cup of coffee can instantly brighten his mood and give him energy for the day.
+        </p>
+
+<br>
+
+<p>
+Aside from that, he has a very soft and caring side, especially when it comes to animals and kids. The way he interacts with them shows how gentle and kind-hearted he truly is. Even with all his energy, there are moments when he suddenly becomes quiet and tired, but usually all he needs is a short power nap to recharge himself and return to his energetic self again.
+</p>
+
+<br>
+
+<p>
+Lawrence also loves food a lot and is definitely a big eater. He enjoys trying different kinds of food and never misses the chance to eat something delicious. His love for food, coffee, humor, and fun moments makes his personality even more warm and lovable. Overall, he is someone who brings happiness, laughter, and energy to the people around him, making him truly special and unforgettable.
+</p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ================= GALLERY ================= -->
+
+  <section id="gallery">
+
+    <div class="section-title">
+      <h2>Our Memories</h2>
+      <p>Pictures that hold our favorite moments.</p>
+    </div>
+
+    <div class="gallery">
+
+      <!-- REPLACE THESE WITH YOUR PHOTOS -->
+
+      <img src="photo1.jpg" alt="">
+      <img src="photo2.jpg" alt="">
+      <img src="photo3.jpg" alt="">
+      <img src="photo4.jpg" alt="">
+      <img src="photo5.jpg" alt="">
+      <img src="photo6.jpg" alt="">
+      <img src="photo7.jpg" alt="">
+      <img src="photo8.jpg" alt="">
+      <img src="photo9.jpg" alt="">
+      <img src="photo10.jpg" alt="">
+      <img src="photo11.jpg" alt="">
+      <img src="photo12.jpg" alt="">
+      <img src="photo13.jpg" alt="">
+      <img src="photo14.jpg" alt="">
+      <img src="photo15.jpg" alt="">
+      <img src="photo16.jpg" alt="">
+      <img src="photo17.jpg" alt="">
+
+
+
+    </div>
+
+  </section>
+
+  <!-- ================= TIMELINE ================= -->
+
+  <section id="timeline">
+
+    <div class="section-title">
+      <h2>Our Timeline</h2>
+      <p>The journey of us.</p>
+    </div>
+
+    <div class="timeline">
+
+      <!-- EVENT 1 -->
+      <div class="container left">
+        <div class="content">
+
+          <!-- EDIT -->
+          <h3>First Meeting</h3>
+
+          <!-- EDIT -->
+          <p>
+            One of my favorite memories of our first meeting was during the first day of ROTC, when you were sitting right in front of me. At that time, I did not realize how important you would eventually become in my life. I still remember noticing you there, and little by little, that simple moment became something special to look back on. Later on, I found out that you were also the same person I was willingly giving my notes to without even thinking twice. It feels funny and heartwarming to remember how such simple interactions slowly turned into something so meaningful. Looking back now, I never expected that the person sitting in front of me during ROTC would eventually become someone so important and special in my life.
+          </p>
+        </div>
+      </div>
+
+      <!-- EVENT 2 -->
+      <div class="container right">
+        <div class="content">
+
+          <!-- EDIT -->
+          <h3>First Date</h3>
+
+          <!-- EDIT -->
+          <p>
+           Our first date is one of my favorite memories with you. It was the time when we were both late for our practice just so we could eat together at our spot in Jollibee.
+          </p>
+        </div>
+      </div>
+
+      <!-- EVENT 3 -->
+      <div class="container left">
+        <div class="content">
+
+          <!-- EDIT -->
+          <h3>Special Memory</h3>
+
+          <!-- EDIT -->
+          <p>
+            One of my favorite memories of us is the time we went to our friend’s house together. What made that day so special to me was not just where we went, but the moments we shared during the tricycle rides. I still remember how we talked so much the entire time, laughing, sharing random thoughts, and enjoying each other’s company like nothing else mattered. Those simple conversations became some of the most comforting and happiest moments for me.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ================= SONGS ================= -->
+
+  <section id="songs">
+
+  <div class="section-title">
+    <h2>Our Songs</h2>
+    <p>The songs that remind me of you.</p>
+  </div>
+
+  <div class="songs">
+
+    <!-- SONG 1 -->
+    <div class="song-card">
+
+      <h3>An Art Gallery Could Never Be Unique As You</h3>
+
+      <iframe
+      data-testid="embed-iframe"
+      style="border-radius:12px"
+      src="https://open.spotify.com/embed/track/22Nd3GuO7sHopPjdKccRcq?utm_source=generator"
+      width="100%"
+      height="352"
+      frameBorder="0"
+      allowfullscreen=""
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      loading="lazy">
+      </iframe>
+
+    </div>
+
+    <!-- SONG 2 -->
+    <div class="song-card">
+
+      <h3>Ruin The Friendship</h3>
+
+      <iframe
+      data-testid="embed-iframe"
+      style="border-radius:12px"
+      src="https://open.spotify.com/embed/track/62V2ZHslgQV98gH4AuVXnr?utm_source=generator"
+      width="100%"
+      height="352"
+      frameBorder="0"
+      allowfullscreen=""
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      loading="lazy">
+      </iframe>
+
+    </div>
+
+    <!-- SONG 3 -->
+    <div class="song-card">
+
+      <h3>Nothing</h3>
+
+      <iframe
+      data-testid="embed-iframe"
+      style="border-radius:12px"
+      src="https://open.spotify.com/embed/track/1lORkxEMmsCZqhoxcmk3A3?utm_source=generator"
+      width="100%"
+      height="352"
+      frameBorder="0"
+      allowfullscreen=""
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      loading="lazy">
+      </iframe>
+
+    </div>
+
+  </div>
+
+</section>
+
+  <!-- ================= VIDEOS ================= -->
+
+  <section id="videos">
+
+    <div class="section-title">
+      <h2>Videos</h2>
+      <p>Moments we can replay forever.</p>
+    </div>
+
+    <div class="videos">
+
+      <!-- ADD YOUR VIDEOS -->
+
+      <video controls>
+        <source src="video1.mp4" type="video/mp4">
+      </video>
+
+      <video controls>
+        <source src="video2.mp4" type="video/mp4">
+      </video>
+
+    </div>
+
+  </section>
+
+  <!-- ================= LOVE COUNTER ================= -->
+
+  <section>
+
+    <div class="counter">
+
+      <h3>Days Loving You ♡</h3>
+
+      <div class="days" id="daysTogether">0</div>
+
+      <p>
+        Since the day we became us.
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- ================= LOVE LETTER ================= -->
+
+  <section>
+
+    <div class="section-title">
+      <h2>Love Letter</h2>
+      <p>A message straight from my heart.</p>
+    </div>
+
+    <div class="letter">
+
+      <!-- EDIT THIS -->
+      <p>
+
+This past year has not always been perfect, but I think that is what makes our relationship real and meaningful. We went through misunderstandings, arguments, and moments where everything felt heavy. There were times when we almost gave up on each other, times when we were both tired and hurt, yet somehow we still chose to stay. Thank you for holding on despite all of those challenges. Thank you for being patient with me, for understanding me even when I become difficult, and for choosing to fight for us instead of walking away.
+</p>
+
+<br>
+
+<p>
+I know that I am not a perfect partner. I have flaws, mistakes, and moments where I fall short, but please know that my love for you is always genuine. I hope that in my own ways, I make you feel appreciated, cared for, and deeply loved. I hope you know how important you are to me and how much happiness you bring into my life.
+</p>
+
+<br>
+
+<p>
+As we celebrate our first anniversary, I want you to know that every memory we created together means so much to me — the laughs, the late-night talks, the random moments, and even the struggles we overcame. They all became part of our story, a story that I will always treasure. I am proud of us for making it this far, and I hope this is only the beginning of many more anniversaries, memories, and dreams together.
+</p>
+
+<br>
+
+<p>
+Thank you for loving me the way you do, Lawrence. Happy first anniversary, my love.
+
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+
+  <footer>
+
+    <!-- EDIT -->
+    <p>
+      Made with love ♡
+    </p>
+
+  </footer>
+
+  <!-- ================= JAVASCRIPT ================= -->
+
+  <script>
+
+    // Anniversary Date
+  const loveDate = new Date("2025-05-29");
+
+  function updateCounter() {
+
+    const today = new Date();
+
+    const difference = today.getTime() - loveDate.getTime();
+
+    const days = Math.floor(
+      difference / (1000 * 60 * 60 * 24)
+    );
+
+    document.getElementById("daysTogether").innerHTML = days;
+
+  }
+
+  updateCounter();
+
+</script>
+
+</body>
+</html>
